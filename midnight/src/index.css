@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #090b10;
+    color: #f2f4f8;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Smooth polycarbonate CD rotation */
+@keyframes cd-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cd-disc-spin {
+  animation: cd-spin 14s linear infinite;
+  will-change: transform;
+}
+
+.cd-disc-paused {
+  animation-play-state: paused;
+}
+
+/* Subtle ambient aurora breathing */
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(12px, -10px, 0) scale(1.06);
+    opacity: 0.92;
+  }
+}
+
+.aurora-drift {
+  animation: aurora-drift 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Editorial subtle film noise overlay */
+.film-grain {
+  background-image: radial-gradient(rgba(242, 244, 248, 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .cd-disc-spin,
+  .aurora-drift {
+    animation: none !important;
+  }
+}
+
+/* Custom minimal range slider for audio scrubbing */
+input[type="range"].midnight-scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].midnight-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #f2f4f8;
+  box-shadow: 0 0 12px rgba(167, 139, 250, 0.75);
+  border: 1.5px solid rgba(56, 189, 248, 0.7);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].midnight-scrubber::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+}
+
+input[type="range"].midnight-scrubber::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #f2f4f8;
+  box-shadow: 0 0 12px rgba(167, 139, 250, 0.75);
+  border: 1.5px solid rgba(56, 189, 248, 0.7);
+}
