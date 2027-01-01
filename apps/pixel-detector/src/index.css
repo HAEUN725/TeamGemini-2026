@@ -1,0 +1,57 @@
+@import "tailwindcss" source("../");
+
+@theme {
+  --font-sans: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  --font-display: "Outfit", "Noto Sans KR", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-canvas: #F8F9FC;
+  --color-primary: #6048FF;
+  --color-primary-hover: #4F36F5;
+  --color-lime: #C9FF64;
+  --color-ink: #17171B;
+  --color-muted: #5F6170;
+  --color-line: #E5E5EB;
+  --color-danger: #FF5263;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: hidden;
+    background-color: #F8F9FC;
+    color: #17171B;
+    font-family: var(--font-sans);
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+.lab-grid-bg {
+  background-color: #F8F9FC;
+  background-image: radial-gradient(#D8DAE6 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.lab-fine-grid {
+  background-image:
+    linear-gradient(to right, rgba(23, 23, 27, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 23, 27, 0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

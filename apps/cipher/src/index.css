@@ -1,0 +1,74 @@
+@import "tailwindcss" source("../");
+
+@theme {
+  --font-sans: "IBM Plex Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-obsidian: #0C0E12;
+  --color-panel: #171A20;
+  --color-panel-alt: #12151B;
+  --color-ink: #EAECEF;
+  --color-muted: #8E96A4;
+  --color-lime-signal: #B8FF65;
+  --color-crimson-alert: #FF5555;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #0C0E12;
+    color: #EAECEF;
+    font-family: var(--font-sans);
+    letter-spacing: 0.01em;
+    min-height: 100%;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #B8FF65;
+    outline-offset: 2px;
+  }
+}
+
+.bg-archive-grid {
+  background-color: #0C0E12;
+  background-image:
+    linear-gradient(to right, rgba(234, 236, 239, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(234, 236, 239, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes access-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+.animate-access-shake {
+  animation: access-shake 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-access-shake {
+    animation: none;
+  }
+}
