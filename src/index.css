@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Archivo', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Archivo Black', 'Noto Sans KR', sans-serif;
+    --font-serif: 'Fraunces', 'Noto Serif KR', Georgia, serif;
+    --font-editorial: 'Playfair Display', 'Noto Serif KR', Georgia, serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    --font-pixel: 'Silkscreen', 'IBM Plex Mono', monospace;
+    --font-future: 'Syne', 'Noto Sans KR', sans-serif;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #F6F6F3;
+    color: #111111;
+    word-break: keep-all;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-era {
+  font-family: var(--font-serif);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+}
+
+.font-future {
+  font-family: var(--font-future);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile subtle grain utility for retro/grunge/skeuo result themes */
+.paper-grain {
+  background-image: radial-gradient(rgba(28, 25, 23, 0.06) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+.memphis-pattern {
+  background-image:
+    radial-gradient(#111111 1.5px, transparent 1.5px),
+    radial-gradient(#FF2E88 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.y2k-grid {
+  background-image:
+    linear-gradient(to right, rgba(29, 78, 216, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 78, 216, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.future-grid {
+  background-image:
+    linear-gradient(to right, rgba(75, 255, 179, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(138, 108, 255, 0.09) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.skeuo-linen {
+  background-color: #E7E1D5;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(60, 48, 36, 0.03) 0px, rgba(60, 48, 36, 0.03) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(90deg, rgba(60, 48, 36, 0.03) 0px, rgba(60, 48, 36, 0.03) 1px, transparent 1px, transparent 4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

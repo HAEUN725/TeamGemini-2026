@@ -1,0 +1,6 @@
+{
+  "name": "DESIGN TIME MACHINE",
+  "description": "내 디자인 감각은 몇 년도에 살고 있을까? 12개의 시각적 디자인 비교를 통해 나의 디자인 시대를 찾는 인터랙티브 취향 테스트.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
